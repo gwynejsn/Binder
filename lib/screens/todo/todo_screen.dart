@@ -1,4 +1,5 @@
 import 'package:binder/controllers/binder_controller.dart';
+import 'package:binder/controllers/pomodoro_controller.dart';
 import 'package:binder/controllers/todo_controller.dart';
 import 'package:binder/models/enums/priority.dart';
 import 'package:binder/models/enums/todo_filter.dart';
@@ -22,6 +23,7 @@ class TodoScreen extends StatefulWidget {
 
 class _TodoScreenState extends State<TodoScreen> {
   final TodoController _controller = TodoController();
+  final PomodoroController _pomodoroController = PomodoroController();
   TodoFilter _filter = TodoFilter.active;
   bool _isLoading = true;
   final BinderController _binderController = BinderController();
@@ -29,7 +31,20 @@ class _TodoScreenState extends State<TodoScreen> {
   @override
   void initState() {
     super.initState();
+    _pomodoroController.addListener(_onPomodoroChanged);
     _loadData();
+  }
+
+  @override
+  void dispose() {
+    _pomodoroController.removeListener(_onPomodoroChanged);
+    super.dispose();
+  }
+
+  void _onPomodoroChanged() {
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   Future<void> _loadData() async {

@@ -1,5 +1,7 @@
+import 'package:binder/controllers/pomodoro_controller.dart';
 import 'package:binder/screens/binder/binder_screen.dart';
 import 'package:binder/screens/cleaner/cleaner_screen.dart';
+import 'package:binder/screens/pomodoro/pomodoro_screen.dart';
 import 'package:binder/screens/todo/todo_screen.dart';
 import 'package:binder/theme/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +29,7 @@ class MainNavigationState extends State<MainNavigation> {
           BindersScreen(),
           CleanerScreen(),
           Container(),
-          Container(),
+          const PomodoroScreen(),
         ],
       ),
       bottomNavigationBar: Container(
@@ -122,7 +124,12 @@ class MainNavigationState extends State<MainNavigation> {
     final isSelected = _currentIndex == index;
 
     return GestureDetector(
-      onTap: () => setState(() => _currentIndex = index),
+      onTap: () {
+        if (index == 4) {
+          PomodoroController().refresh();
+        }
+        setState(() => _currentIndex = index);
+      },
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

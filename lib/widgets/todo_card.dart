@@ -149,7 +149,9 @@ class TodoCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    runSpacing: 4,
                     children: [
                       //priority
                       Container(
@@ -182,6 +184,7 @@ class TodoCard extends StatelessWidget {
                       // deadline
                       if (todo.deadline != null)
                         Row(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(
                               Icons.calendar_today_rounded,
@@ -198,6 +201,29 @@ class TodoCard extends StatelessWidget {
                             ),
                           ],
                         ),
+
+                      if (todo.completedPomodoros > 0) ...[
+                        if (todo.deadline != null) const SizedBox(width: 8),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.timer_outlined,
+                              size: 11,
+                              color: AppTheme.terracottaLight,
+                            ),
+                            const SizedBox(width: 3),
+                            Text(
+                              '${todo.completedPomodoros}',
+                              style: const TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.terracottaLight,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
                   const SizedBox(height: 8),

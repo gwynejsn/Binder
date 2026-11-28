@@ -25,14 +25,14 @@ end
 
 require File.expand_path(File.join('packages', 'flutter_tools', 'bin', 'podhelper'), flutter_root)
 
-# Google ML Kit Apple Silicon simulator helper
+flutter_ios_podfile_setup
+
+# Google ML Kit Apple Silicon simulator helper (must run after flutter_ios_podfile_setup creates .symlinks)
 mlkit_patch_file = File.expand_path(
   '.symlinks/plugins/google_mlkit_commons/ios/scripts/apple_silicon_simulator',
   __dir__
 )
 require mlkit_patch_file if File.exist?("#{mlkit_patch_file}.rb")
-
-flutter_ios_podfile_setup
 
 target 'Runner' do
   use_frameworks!
