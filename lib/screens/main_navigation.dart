@@ -1,4 +1,5 @@
-import 'package:binder/controllers/pomodoro_controller.dart';
+import 'package:binder/controllers/calendar_controller.dart';
+import 'package:binder/screens/calendar/calendar_screen.dart';import 'package:binder/controllers/pomodoro_controller.dart';
 import 'package:binder/screens/binder/binder_screen.dart';
 import 'package:binder/screens/cleaner/cleaner_screen.dart';
 import 'package:binder/screens/pomodoro/pomodoro_screen.dart';
@@ -28,7 +29,7 @@ class MainNavigationState extends State<MainNavigation> {
           TodoScreen(),
           BindersScreen(),
           CleanerScreen(),
-          Container(),
+          const CalendarScreen(),
           const PomodoroScreen(),
         ],
       ),
@@ -125,6 +126,9 @@ class MainNavigationState extends State<MainNavigation> {
 
     return GestureDetector(
       onTap: () {
+        if (index == 3) {
+          CalendarController().refresh();
+        }
         if (index == 4) {
           PomodoroController().refresh();
         }
